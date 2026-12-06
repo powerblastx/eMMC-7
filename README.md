@@ -1,4 +1,4 @@
-eMMC 7 - a eMMC storage driver for Windows 7 x64 - Beta v1.0 (Unstable)
+eMMC 7 - a eMMC storage driver for Windows 7 x64
 ===========================================================================
 Install and boot Windows 7 x64 from the built-in eMMC storage of machines
 that Windows 7 never supported. Windows 7 has no eMMC driver at all: Setup
