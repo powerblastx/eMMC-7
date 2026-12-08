@@ -96,3 +96,4 @@ Issues and Limits
 
 This driver was made with the assistance of Claude AI, I have only tested it on a Gemini Lake Controller. 
 Thanks!
+(emmc mmc windows 7 win 7)
