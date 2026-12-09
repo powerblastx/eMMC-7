@@ -1,4 +1,4 @@
-eMMC 7 - a eMMC storage driver for Windows 7 x64
+eMMC 7 - a eMMC storage driver for Windows 7
 ===========================================================================
 Install and boot Windows 7 x64 from the built-in eMMC storage of machines
 that Windows 7 never supported. Windows 7 has no eMMC driver at all: Setup
@@ -16,7 +16,7 @@ Check yours: Device Manager in Windows 8/10 > the SD / eMMC host controller > De
 Not supported yet:
 - eMMC controllers that Windows lists under ACPI instead of PCI (many Bay Trail / Cherry Trail tablets: ACPI\80860F14; AMD: ACPI\AMDI0040).
 
-REQUIREMENTS
+Requirements
 ===========================================================================
 - Windows 7 x64
 - Test signing: the driver is signed with a test certificate emmc7-test.cer). Windows 64-bit only loads it with test signing on, or
@@ -94,6 +94,7 @@ Issues and Limits
 - Only the user data area of the eMMC (no boot partitions / RPMB).
 - Hard power-offs while Windows is writing can damage files, as on any disk, and slow eMMC makes this more likely. Give it time before forcing off.
 
+Windows Vista support will be added soon aswell as speed and stability improvements.
 This driver was made with the assistance of Claude AI, I have only tested it on a Gemini Lake Controller. 
-Thanks!
+Thanks! PBX Software.
 (emmc mmc windows 7 win 7)
