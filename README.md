@@ -95,7 +95,10 @@ Issues and Limits
 - Hard power-offs while Windows is writing can damage files, as on any disk, and slow eMMC makes this more likely. Give it time before forcing off.
 
 Windows Vista support will be added soon aswell as speed and stability improvements.
-This driver was made with the assistance of Claude AI, I have only tested it on a Gemini Lake Controller. 
+This driver was made with the Assistance of Claude AI, not guaranteed to work on all configurations.
+
 Thanks! PBX Software.
+
 (emmc mmc windows 7 win 7)
+
 <img width="320" height="136" alt="image" src="https://github.com/user-attachments/assets/122bbf6f-7e59-45a5-bd82-79d2649d2e8b" />
