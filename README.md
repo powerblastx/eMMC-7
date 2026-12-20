@@ -1,16 +1,17 @@
-eMMC 7 - a eMMC storage driver for Windows 7
+eMMC 7 - a eMMC storage driver for Windows 7, Vista, and XP x64
 ===========================================================================
-Install and boot Windows 7 x64 from the built-in eMMC storage of machines
-that Windows 7 never supported. Windows 7 has no eMMC driver at all: Setup
+Install and boot Legacy Windows x64 from the built-in eMMC storage of machines
+that Legacy Windows never supported. Windows 7 and older has no eMMC driver at all: Setup
 shows no disks, and an image applied to the eMMC cannot boot (0x7B).
 emmc7 is a from-scratch Storport driver for standard SD Host Controller
 (SDHCI) eMMC controllers.
 
-NOTE: Use at your own risk and keep a backup of important items, a bug can lose data.
+NOTE: Use at your own risk and keep a backup of important items, issues can lose data.
 
 Hardware Ids Included
 ===========================================================================
-<img width="672" height="304" alt="image" src="https://github.com/user-attachments/assets/3c0c0f46-64bd-4b0d-a7d8-67fa7869371d" />
+<img width="549" height="556" alt="image" src="https://github.com/user-attachments/assets/04aea75f-2a97-45b1-8fd8-c12fe7a08763" />
+
 
 Check yours: Device Manager in Windows 8/10 > the SD / eMMC host controller > Details > Hardware Ids (PCI\VEN_8086&DEV_xxxx).
 Not supported yet:
@@ -18,20 +19,19 @@ Not supported yet:
 
 Requirements
 ===========================================================================
-- Windows 7 x64
+- Windows 7, Vista, or XP x64
 - Test signing: the driver is signed with a test certificate emmc7-test.cer). Windows 64-bit only loads it with test signing on, or
   after F8 > "Disable Driver Signature Enforcement" on every boot. The installer turns test signing on when it finds the boot configuration.
-- A way to boot Windows 7 on your machine (for most Celerons/Pentiums: ReBIOS for a legacy boot layer on uefi class 3).
-- A Windows 8/10/11 PE/Enviorment
+- A way to boot Windows on your machine
+- A Windows PE/Enviorment
 
 Method 1 - Installer Script
 ===========================================================================
-From Windows 8/10/11 PE/Enviorment Inside Command Prompt:
-Make sure Windows 7 is on the eMMC (e.g. DISM /Apply-Image) or with an existing install:
-  1. Go to this folder and run, with the letter PE gave the Windows 7 partition:
+From Windows PE/Enviorment Inside Command Prompt:
+Make sure Windows is on the eMMC (e.g. DISM /Apply-Image) or with an existing install:
+  1. Go to this folder and run, with the letter PE gave the Windows partition:
          `eMMC7-Installer.cmd C`
-     It checks that it is Windows 7 x64. If not, it warns that this could break the system and asks you to press Enter to continue (or type N to cancel).
-  2. Reboot and boot Windows 7 from the eMMC.
+  2. Reboot and boot Windows from the eMMC.
 
 Other commands:
    `eMMC7-Installer.cmd D status`   show what is installed (changes nothing)
@@ -80,8 +80,10 @@ If Windows replaced emmc7 with its SD driver, From Windows PE run eMMC7-Installe
 
 Information
 ===========================================================================
-emmc7.sys in this folder: 8-bit bus, 52 MHz High Speed, interrupt-driven (about 40-50 MB/s). If the eMMC will not start in that mode it falls back automatically to 4-bit 52 MHz, 4-bit 25 MHz, then 1-bit. 
-extras\ holds test builds - copy one over Windows\System32\drivers\emmc7.sys:
+emmc7.sys in this folder:   
+  1. **HS200** - 8-bit, 200 MHz, with tuning (about 200 MB/s on the bus)
+  2. **DDR52** - 8-bit, 52 MHz on both clock edges (about 104 MB/s)
+  3. **HS52** - the v0.2 mode, then the slower fallbacks as before
    readwrite-slow    4-bit, 25 MHz (if the normal build gives disk errors)
    readwrite-polled  no interrupts (if the system hangs during disk activity)
    readonly          refuses all writes (safe first test of a new machine)
@@ -89,16 +91,17 @@ extras\ holds test builds - copy one over Windows\System32\drivers\emmc7.sys:
 Issues and Limits
 ===========================================================================
 - Experimental. Long-term data integrity has not been stress-tested yet.
-- No HS200 / HS400 yet (max ~50 MB/s), eMMC write cache not used.
-- Crash dumps and hibernation use a polled path that is untested. Avoid hibernation and sleep for now.
+- Crash dumps and hibernation use a polled path that is untested. Use hibernation and sleep with caution.
 - Only the user data area of the eMMC (no boot partitions / RPMB).
-- Hard power-offs while Windows is writing can damage files, as on any disk, and slow eMMC makes this more likely. Give it time before forcing off.
+- Hard power-offs while Windows is writing can damage files, as on any disk.
 
-Windows Vista support will be added soon aswell as speed and stability improvements.
+
 This driver was made with the Assistance of Claude AI, not guaranteed to work on all configurations.
 
 Thanks! PBX Software.
 
-(emmc mmc windows 7 win 7)
 
 <img width="320" height="136" alt="image" src="https://github.com/user-attachments/assets/122bbf6f-7e59-45a5-bd82-79d2649d2e8b" />
+
+
+(emmc mmc windows 7 win 7 vista xp)
