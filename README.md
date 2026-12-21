@@ -1,4 +1,4 @@
-eMMC Seven - an eMMC storage driver for Windows 7, Vista, and XP x64
+eMMC Seven - an eMMC storage driver for Windows 7, Vista, and XP
 ===========================================================================
 Install and boot Legacy Windows x64 from the built-in eMMC storage of machines
 that Legacy Windows never supported. Windows 7 and older has no eMMC driver at all: Setup
@@ -19,7 +19,7 @@ Not supported yet:
 
 Requirements
 ===========================================================================
-- Windows 7, Vista, or XP x64
+- Windows 7, Vista, or XP
 - Test signing: the driver is signed with a test certificate emmc7-test.cer). Windows 64-bit only loads it with test signing on, or
   after F8 > "Disable Driver Signature Enforcement" on every boot. The installer turns test signing on when it finds the boot configuration.
 - A way to boot Windows on your machine
@@ -30,11 +30,11 @@ Method 1 - Installer Script
 From Windows PE/Enviorment Inside Command Prompt:
 Make sure Windows is on the eMMC (e.g. DISM /Apply-Image) or with an existing install:
   1. Go to this folder and run, with the letter PE gave the Windows partition:
-         `eMMC7-Installer.cmd C`
+         `Update-eMMC7.cmd C`
   2. Reboot and boot Windows from the eMMC.
 
 Other commands:
-   `eMMC7-Installer.cmd D status`   show what is installed (changes nothing)
+   `Update-emmc7.cmd C status`   show what is installed (changes nothing)
 
 What the installer does:
    - copies emmc7.sys to Windows\System32\drivers
@@ -65,18 +65,18 @@ your install.wim edition:
    bcdedit /store D:\boot\bcd /set {default} testsigning on`
 (ignore an error for sdbus.PNF if that file does not exist)
 
-Status:  `eMMC7-Installer.cmd C status`
+Status:  `Update-eMMC7.cmd C status`
 
 
 Uninstall
 ===========================================================================
 From Windows PE, with the letter of the Windows partition:
-  ` eMMC7-Uninstaller.cmd D`
+  ` Update-eMMC7.cmd C restore`
 It removes the emmc7 service, boot-disk table entry, driver package and emmc7.sys, puts Windows 7's sdbus.inf back.
 
 Troubleshooting
 ===========================================================================
-If Windows replaced emmc7 with its SD driver, From Windows PE run eMMC7-Installer.cmd D again - it repairs it.
+If Windows replaced emmc7 with its SD driver, From Windows PE run Update-emmc7.cmd C again - it repairs it.
 
 Information
 ===========================================================================
