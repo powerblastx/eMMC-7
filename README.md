@@ -1,4 +1,6 @@
-eMMC Seven - an eMMC storage driver for Windows 7, Vista, and XP
+<img width="525" height="134" alt="eMMCSevenLogo" src="https://github.com/user-attachments/assets/19f57c3a-185e-45d1-9e00-c88f6d79cf2e" />
+
+An eMMC storage driver for Windows 7, Vista, and XP
 ===========================================================================
 Install and boot Legacy Windows from the built-in eMMC storage of machines
 that Legacy Windows never supported. Windows 7 and older has no eMMC driver at all: Setup
