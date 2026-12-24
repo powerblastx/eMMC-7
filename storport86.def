@@ -1,0 +1,14 @@
+LIBRARY storport.sys
+EXPORTS
+StorPortBusy@8
+StorPortCompleteRequest@20
+StorPortDebugPrint
+StorPortGetBusData@24
+StorPortGetDeviceBase@28
+StorPortGetPhysicalAddress@16
+StorPortGetScatterGatherList@8
+StorPortGetUncachedExtension@12
+StorPortInitialize@16
+StorPortNotification
+StorPortSetBusDataByOffset@28
+StorPortStallExecution@4
