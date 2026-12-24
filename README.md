@@ -15,9 +15,7 @@ Hardware Ids Included
 <img width="549" height="556" alt="image" src="https://github.com/user-attachments/assets/04aea75f-2a97-45b1-8fd8-c12fe7a08763" />
 
 
-Check yours: Device Manager in Windows 8/10 > the SD / eMMC host controller > Details > Hardware Ids (PCI\VEN_8086&DEV_xxxx).
-Not supported yet:
-- eMMC controllers that Windows lists under ACPI instead of PCI (many Bay Trail / Cherry Trail tablets: ACPI\80860F14; AMD: ACPI\AMDI0040).
+Check yours: Device Manager in Windows 8/10 > the SD / eMMC host controller > Details > Hardware Ids (PCI\VEN_8086&DEV_xxxx) (ACPI\ ).
 
 Requirements
 ===========================================================================
